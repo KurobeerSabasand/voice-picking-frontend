@@ -2,10 +2,12 @@ let currentPick = null;
 let locationChecked = false;
 let productChecked = false;
 
+const API_URL = "https://voice-picking.onrender.com";
+
 async function login() {
   const username = document.getElementById("username").value;
   const password = document.getElementById("password").value;
-  const res = await fetch("/login", {
+  const res = await fetch(`${API_URL}/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username, password }),
@@ -28,7 +30,7 @@ function logout() {
 
 async function loadNextPick() {
   const token = localStorage.getItem("token");
-  const res = await fetch("/api/picks/next", {
+  const res = await fetch(`${API_URL}/api/picks/next`, {
     headers: { Authorization: "Bearer " + token },
   });
   if (!res.ok) {
@@ -69,7 +71,7 @@ async function completePick() {
     return;
   }
   if (!currentPick) return;
-  const res = await fetch(`/api/picks/${currentPick.id}/complete`, {
+  const res = await fetch(`${API_URL}/api/picks/${currentPick.id}/complete`, {
     method: "POST",
   });
   console.log(res.status);
@@ -79,7 +81,7 @@ async function completePick() {
 
 async function checkLocation() {
   const checkDigit = document.getElementById("check-digit").value;
-  const res = await fetch("/api/check-location", {
+  const res = await fetch(`${API_URL}/api/check-location`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -112,7 +114,7 @@ async function voiceCheckLocation() {
 }
 
 async function verifyCheckDigit(checkDigit) {
-  const res = await fetch("/api/check-location", {
+  const res = await fetch(`${API_URL}/api/check-location`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
